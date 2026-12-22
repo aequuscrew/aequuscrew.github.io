@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AEQUUS Devices — music software for producers</title>
+<meta name="description" content="AEQUUS Devices makes music software for producers: Max for Live devices for Ableton Live and more to come. By AEQUUS, a music collective from Baku.">
+<meta property="og:title" content="AEQUUS Devices">
+<meta property="og:description" content="Music software for producers by AEQUUS, Baku.">
+<meta property="og:image" content="og.jpg">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2302070A'/%3E%3Crect x='3' y='3' width='26' height='26' fill='none' stroke='%23F2EFEA' stroke-width='2'/%3E%3Crect x='8' y='14' width='16' height='4' fill='%23FC734D'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:"Exo 2";src:url(Exo2.ttf) format("truetype");font-display:swap}
+@font-face{font-family:"LogoMono";src:local("Menlo"),local("Menlo-Regular"),url(LogoMono.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"LogoMono";src:local("Menlo-Bold"),url(LogoMono-Bold.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{color-scheme:dark;--bg:#02070A;--panel:#08121a;--line:#16232b;--ink:#F2EFEA;--grey:#9a958f;--blue:#0297DE;--orange:#FC734D}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Exo 2",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+h1,h2,h3,.brand,.tag{font-family:"Menlo","LogoMono",ui-monospace,monospace;font-weight:400;letter-spacing:.02em}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{position:sticky;top:0;z-index:5;background:rgba(2,7,10,.88);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:20px;min-height:64px}
+.brand{font-size:17px;letter-spacing:.08em;white-space:nowrap;text-decoration:none;display:flex;align-items:center;gap:10px}
+.brand i{display:inline-block;width:22px;height:2px;background:var(--orange)}
+nav{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+nav a{text-decoration:none;color:var(--grey);padding:10px 12px;border-radius:4px;font-size:15px}
+nav a:hover,nav a:focus-visible{color:var(--ink)}
+@media(max-width:560px){nav a:not(.cta-nav){display:none}}
+.cta-nav{color:var(--bg)!important;background:var(--orange);font-weight:600;white-space:nowrap}
+@media(max-width:420px){.brand{font-size:15px;letter-spacing:.04em}.cta-nav{padding:10px 10px!important;font-size:14px!important}}
+a:focus-visible,.btn:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+</style>
+<header><div class="wrap">
+ <a class="brand" href="#top"><i></i>AEQUUS DEVICES</a>
+ <nav><a href="#devices">Devices</a><a href="#about">About</a><a href="#contact">Contact</a><a class="cta-nav" href="#quantize">Get Quantize free</a></nav>
+</div></header>
+
+<style>
+.hero{position:relative;padding:72px 0 56px;border-bottom:1px solid var(--line);background:
+ radial-gradient(60% 80% at 85% 10%,rgba(2,151,222,.18),transparent 70%),
+ radial-gradient(50% 70% at 5% 100%,rgba(252,115,77,.14),transparent 70%)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:48px;align-items:center}
+@media(max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+.hero h1{font-size:clamp(38px,7vw,76px);line-height:1.02;margin:0 0 18px;letter-spacing:.04em}
+.hero h1 em{font-style:normal;color:var(--orange)}
+.hero h1 span{display:block;font:400 clamp(18px,2.2vw,24px)/1.4 "Exo 2",sans-serif;letter-spacing:.02em;color:var(--grey);margin-top:16px}
+.hero p{max-width:52ch;color:#d7d2cb;margin:0 0 28px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:4px;text-decoration:none;font-weight:600;font-size:16px}
+.btn.o{background:var(--orange);color:var(--bg)}
+.btn.g{border:1px solid var(--line);background:var(--panel)}
+.btn:hover{filter:brightness(1.08)}
+.hero img{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:6px;box-shadow:0 30px 80px rgba(2,151,222,.12)}
+</style>
+<section class="hero" id="top"><div class="wrap">
+ <div>
+  <h1>AEQUUS <em>DEVICES</em><span>Music software for producers</span></h1>
+  <p>Devices we built for our own sessions, starting with Max for Live for Ableton Live 12: quantize that keeps the groove human, chords that always fit, a bassline that follows them, and a groove box that thinks in feelings. They work alone and even better together.</p>
+  <div class="btns"><a class="btn o" href="#quantize">Get Quantize free</a><a class="btn g" href="#devices">See all devices</a></div>
+ </div>
+ <img src="quantize-cover.jpg" width="1600" height="900" alt="AEQUUS Quantize and Quantize Live inside Ableton Live">
+</div></section>
+
+<style>
+.sec{padding:72px 0;border-bottom:1px solid var(--line)}
+.sec h2{font-size:clamp(24px,3.6vw,36px);line-height:1.15;margin:0 0 10px}
+.lead{color:var(--grey);max-width:62ch;margin:0 0 36px}
+.feature{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr);gap:44px;align-items:center}
+@media(max-width:820px){.feature{grid-template-columns:minmax(0,1fr)}}
+.feature img{width:100%;height:auto;display:block;border-radius:6px;border:1px solid var(--line)}
+.tag{display:inline-block;font-size:12px;padding:6px 10px;border-radius:3px;margin-bottom:14px}
+.tag.free{background:var(--orange);color:var(--bg)}
+.tag.soon{border:1px solid var(--blue);color:var(--blue)}
+.tag.dev{border:1px solid var(--grey);color:var(--grey)}
+.feature h3{font-size:clamp(22px,3vw,30px);margin:0 0 12px}
+.feature ul{padding-left:20px;margin:0 0 24px;color:#d7d2cb}
+.feature li{margin:6px 0}
+.req{font-size:14px;color:var(--grey);margin-top:14px}
+</style>
+<section class="sec" id="quantize"><div class="wrap">
+ <div class="feature">
+  <img src="quantize-live.jpg" width="864" height="1080" alt="AEQUUS Quantize Live device with its beat radar">
+  <div>
+   <span class="tag free">FREE</span>
+   <h3>AEQUUS Quantize</h3>
+   <p>Two tools in one download. Fix your timing without losing the feel.</p>
+   <ul>
+    <li><b>Quantize Live</b> (MIDI effect): tightens notes while you play. Early notes wait for the grid, late ones play right away, so there's no extra latency.</li>
+    <li><b>Quantize</b> (MIDI Tool): cleans up recorded clips in the Transform panel with Strength, Catch, Swing and Chord.</li>
+    <li>Five modes: Drums, Pads, Chords, Bass, Melody.</li>
+    <li>English and Russian versions, fonts and an install guide included.</li>
+   </ul>
+   <!-- Polar checkout link: replace the href below -->
+   <a class="btn o" id="buy-quantize" href="https://buy.polar.sh/polar_cl_kqDGpK17T1kkm0GEOz8GP0sze64Ju0rxg20Wi2ai7oT">Download free</a>
+   <p class="req">Ableton Live 12.2+ · Suite, or Standard with Max for Live · tested on Windows</p>
+  </div>
+ </div>
+</div></section>
+
+<style>
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:20px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:6px;overflow:hidden;display:flex;flex-direction:column}
+.card img{width:100%;height:auto;display:block;aspect-ratio:4/5;object-fit:cover}
+.card div{padding:18px 18px 22px}
+.card h3{font-size:18px;margin:0 0 8px}
+.card p{margin:0;color:#cfcac3;font-size:16px}
+.card .tag{margin:0 0 10px}
+</style>
+<section class="sec" id="devices"><div class="wrap">
+ <h2>The devices</h2>
+ <p class="lead">Every device follows Live's own scale, and Chords sends its harmony to the others without any routing.</p>
+ <div class="grid">
+  <article class="card"><img src="quantize.jpg" width="864" height="1080" alt="AEQUUS Quantize MIDI Tool" loading="lazy"><div><span class="tag free">FREE</span><h3>Quantize</h3><p>Tighten recorded clips and keep the groove human. Before and after view right in the clip.</p></div></article>
+  <article class="card"><img src="chords.jpg" width="864" height="1080" alt="AEQUUS Chords MIDI effect" loading="lazy"><div><span class="tag soon">COMING SOON</span><h3>Chords</h3><p>One key plays a full chord in your scale, picked by mood, with hints for what to play next.</p></div></article>
+  <article class="card"><img src="bass.jpg" width="864" height="1080" alt="AEQUUS Bass MIDI effect" loading="lazy"><div><span class="tag soon">COMING SOON</span><h3>Bass</h3><p>A bassline that hears your chords. Play roles, let it groove by itself, or roll a new 4-bar phrase, then print it to a clip.</p></div></article>
+  <article class="card"><img src="flow.jpg" width="864" height="1080" alt="AEQUUS FLOW instrument" loading="lazy"><div><span class="tag dev">IN DEVELOPMENT</span><h3>FLOW</h3><p>A groove box with its own sounds: build the whole groove in one window, then export every part to its own track.</p></div></article>
+ </div>
+</div></section>
+
+<style>
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:44px}
+@media(max-width:820px){.about{grid-template-columns:minmax(0,1fr)}}
+.about p{color:#d7d2cb;margin:0 0 16px;max-width:62ch}
+.logo{font:400 clamp(22px,3vw,34px)/1.5 "Menlo","LogoMono",monospace;border:2px solid var(--ink);padding:18px 24px;display:inline-grid;gap:2px;justify-self:start;align-self:start}
+.logo span:nth-child(2){color:var(--orange)}
+.logo span:nth-child(3){color:var(--blue)}
+</style>
+<section class="sec" id="about"><div class="wrap about">
+ <div>
+  <h2>Made by AEQUUS</h2>
+  <p>AEQUUS Devices is the software side of AEQUUS, a music collective from Baku. We write deep, melodic, hypnotic music, and our tools grow out of our own sessions.</p>
+  <p>Everything we make should feel quick and musical: fewer menus, more groove. Today that means devices for Ableton Live; plugins and more formats are on the way.</p>
+ </div>
+ <div class="logo" aria-hidden="true"><span>AE QU US</span><span>QU US AE</span><span>US AE QU</span></div>
+</div></section>
+
+<style>
+footer{padding:56px 0 64px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:24px 48px;align-items:flex-start}
+footer h2{font-size:22px;margin:0 0 10px}
+footer p{margin:4px 0;color:var(--grey)}
+footer a{color:var(--ink)}
+.small{font-size:14px;color:var(--grey);margin-left:auto;align-self:flex-end}
+</style>
+<footer id="contact"><div class="wrap">
+ <div>
+  <h2>Contact</h2>
+  <p>Questions or problems with a device: <a href="mailto:aequuscollective@gmail.com" id="mail">aequuscollective@gmail.com</a></p>
+  <p>Instagram: <a href="https://www.instagram.com/aequuscrew">@aequuscrew</a></p>
+ </div>
+ <p class="small">© 2026 AEQUUS Devices, Baku · Ableton and Max for Live are trademarks of their owners.</p>
+</div></footer>
+
+</body>
+</html>
