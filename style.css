@@ -1,3 +1,4 @@
+@font-face{font-family:"Michroma";src:url(Michroma.woff2) format("woff2");font-display:swap}
 @font-face{font-family:"Exo 2";src:url(Exo2.ttf) format("truetype");font-display:swap}
 @font-face{font-family:"LogoMono";src:local("Menlo"),local("Menlo-Regular"),url(LogoMono.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"LogoMono";src:local("Menlo-Bold"),url(LogoMono-Bold.woff2) format("woff2");font-weight:700;font-display:swap}
@@ -121,3 +122,37 @@ footer a{color:var(--ink)}
 footer .small{margin-left:auto;align-self:flex-end}
 .grid.rel{grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),320px))}
 #devices .grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}
+.faq{columns:2 420px;column-gap:44px}.faq details{break-inside:avoid}
+.steps.road li::before{content:"SOON";font-size:12px;letter-spacing:.1em;color:var(--blue)}
+
+/* animated AE/QU/US logo: rows slide one syllable at a time, slowly, with pauses */
+.alogo{display:inline-grid;font-family:var(--mono);letter-spacing:0;font-weight:400;border:2px solid var(--ink);line-height:1.25;flex:none;animation:frame 6s ease-in-out infinite}
+.alogo .lr{display:block;width:8ch;overflow:hidden;white-space:pre}
+.alogo .lr>span{display:inline-block;animation:slide 18s cubic-bezier(.65,0,.35,1) infinite}
+.alogo .r0{color:var(--grey)}.alogo .r2{color:var(--grey)}
+.alogo .r1{color:var(--ink)}
+.alogo.sm{font-size:9px;padding:3px 5px;border-width:1.5px;line-height:1.2}
+.alogo.big{font-size:clamp(22px,3vw,34px);padding:18px 24px;justify-self:start;align-self:start;line-height:1.5}
+.alogo.big .r1{color:var(--orange)}.alogo.big .r2{color:var(--blue)}.alogo.big .r0{color:var(--ink)}
+@keyframes slide{0%,26%{transform:translateX(0)}33%,59%{transform:translateX(-3ch)}66%,92%{transform:translateX(-6ch)}100%{transform:translateX(-9ch)}}
+@keyframes frame{0%,100%{border-color:rgba(242,239,234,1)}50%{border-color:rgba(242,239,234,.7)}}
+@media (prefers-reduced-motion:reduce){.alogo,.alogo .lr>span{animation:none}}
+
+/* device-name font (same as the device covers and interfaces) */
+:root{--name:"Michroma",var(--mono)}
+.brand{font-family:var(--name);font-size:15px;letter-spacing:.06em}
+.hero h1,.phero h1,.cta h2{font-family:var(--name);letter-spacing:.02em}
+.hero h1{font-size:clamp(34px,6vw,68px);line-height:1.1}
+.phero h1{font-size:clamp(30px,5vw,56px);line-height:1.1}
+.hero h1 span{font-family:"Exo 2",sans-serif}
+/* header logo: still, fades between positions (no sliding at small size) */
+.alogo.sm .lr>span{animation:none}
+.alogo.sm .lr{transition:opacity .6s ease}
+.alogo.sm.fade .lr{opacity:0}
+.alogo.sm{animation:none}
+@media(max-width:420px){.brand{font-size:12px;letter-spacing:.03em}}
+.sec h2,.cta h2,footer h2,.feat h3,.card h3{font-family:var(--name);letter-spacing:.01em}
+.sec h2{font-size:clamp(22px,3vw,32px)}
+.feat h3{font-size:clamp(17px,2vw,21px);line-height:1.35}
+.card h3{font-size:15px}
+footer h2{font-size:17px}

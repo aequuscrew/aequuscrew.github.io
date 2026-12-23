@@ -146,7 +146,19 @@ PRODUCTS = [
       ],
       steps=[], faq=[], related=["chords", "bass"]),
 ]
+from content_extra import FAQ, FLOW
+for _p in PRODUCTS:
+    if _p["slug"] in FAQ: _p["faq"] = FAQ[_p["slug"]]
+PRODUCTS[[q["slug"] for q in PRODUCTS].index("flow")] = FLOW
 BY = {p["slug"]: p for p in PRODUCTS}
+
+def logo(cls=""):
+    rows = [["AE","QU","US"],["QU","US","AE"],["US","AE","QU"]]
+    out = ""
+    for i, r in enumerate(rows):
+        seq = " ".join(r * 2)
+        out += f'<span class="lr r{i}"><span>{seq}</span></span>'
+    return f'<span class="alogo {cls}" aria-hidden="true">{out}</span>'
 
 def tag(p):
     return {"free": '<span class="tag free">FREE</span>', "pwyw": '<span class="tag pwyw">PAY WHAT YOU WANT</span>',
@@ -184,7 +196,7 @@ def header(active=""):
         cur = ' aria-current="page"' if key == active else ""
         return f'<a href="{href}"{cur}>{label}</a>'
     return f"""<header><div class="wrap">
- <a class="brand" href="index.html"><i></i>AEQUUS DEVICES</a>
+ <a class="brand" href="index.html">{logo("sm")}AEQUUS DEVICES</a>
  <nav>{a("index.html#devices", "Devices", "devices")}{a("index.html#about", "About", "about")}{a("#contact", "Contact", "contact")}<a class="cta-nav" href="quantize-live.html">Get Quantize free</a></nav>
 </div></header>
 """
@@ -197,6 +209,7 @@ FOOT = f"""<footer id="contact"><div class="wrap">
  </div>
  <p class="small">© 2026 AEQUUS Devices, Baku · Ableton and Max for Live are trademarks of their owners.</p>
 </div></footer>
+<script src="site.js" defer></script>
 </body>
 </html>
 """
@@ -241,13 +254,19 @@ def product_page(p):
     if p["steps"]:
         out += '<section class="sec"><div class="wrap"><h2>How to use it</h2><p class="lead">Four steps from install to music.</p><ol class="steps">'
         out += "".join(f"<li><b>{e(t)}</b>{e(d)}</li>" for t, d in p["steps"]) + "</ol></div></section>\n"
+    if p.get("roadmap"):
+        out += '<section class="sec"><div class="wrap"><h2>Coming next</h2><p class="lead">What we are building into FLOW now.</p><ol class="steps road">'
+        out += "".join(f"<li><b>{e(t)}</b>{e(d)}</li>" for t, d in p["roadmap"]) + "</ol></div></section>\n"
     if p["price"] != "dev":
         folder = "MIDI Tools / Max Transformations" if s == "quantize" else "Presets / MIDI Effects / Max MIDI Effect"
         rows = [("Format", f"Max for Live {p['kind']} (.amxd)"), ("Requires", "Ableton Live 12.2+, Suite or Standard with Max for Live"),
                 ("Install to", f"User Library / {folder}"), ("Included", "English and Russian versions, fonts, preview, install guide"),
                 ("Tested on", "Windows, Live 12.4 (macOS tested less)")]
-        out += '<section class="sec"><div class="wrap two"><div><h2>Details</h2><table>' + "".join(f"<tr><td>{e(a)}</td><td>{e(b)}</td></tr>" for a, b in rows) + "</table></div>"
-        out += '<div><h2>Questions</h2>' + "".join(f"<details><summary>{e(q)}</summary><p>{e(a)}</p></details>" for q, a in p["faq"]) + "</div></div></section>\n"
+    else:
+        rows = p.get("details", [])
+    if rows or p["faq"]:
+        out += '<section class="sec"><div class="wrap"><h2>Details</h2><table>' + "".join(f"<tr><td>{e(a)}</td><td>{e(b)}</td></tr>" for a, b in rows) + "</table></div></section>\n"
+        out += '<section class="sec" id="faq"><div class="wrap"><h2>Frequently asked questions</h2><p class="lead">Can&rsquo;t find your answer? Write to ' + MAIL + '.</p><div class="faq">' + "".join(f"<details><summary>{e(q)}</summary><p>{e(a)}</p></details>" for q, a in p["faq"]) + "</div></div></section>\n"
     out += '<section class="sec"><div class="wrap"><h2>Works well with</h2><p class="lead">AEQUUS devices work alone and even better together.</p><div class="grid rel">'
     out += "".join(card(BY[r]) for r in p["related"]) + "</div></div></section>\n"
     out += f"""<section class="cta"><div class="wrap"><h2>AEQUUS {e(p['name'])}</h2><p>{e(p['tagline'])}</p><div class="btns">{buy(p)}</div></div></section>
@@ -291,7 +310,7 @@ def index_page():
   <p>AEQUUS Devices is the software side of AEQUUS, a music collective from Baku. We write deep, melodic, hypnotic music, and our tools grow out of our own sessions.</p>
   <p>Everything we make should feel quick and musical: fewer menus, more groove. Today that means devices for Ableton Live; plugins and more formats are on the way.</p>
  </div>
- <div class="logo" aria-hidden="true"><span>AE QU US</span><span>QU US AE</span><span>US AE QU</span></div>
+ {logo("big")}
 </div></section>
 """
     return out + FOOT
