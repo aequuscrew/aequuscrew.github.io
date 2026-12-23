@@ -1,7 +1,8 @@
 # Extra content: longer FAQ for every device and the full FLOW page.
 COMMON_INSTALL = ("How do I install it?", "Unzip the download, open the folder in your language and copy the device to the folder written in the README. Install the two fonts from the Fonts folder so the interface looks right. Then find the device in Live's browser under User Library.")
-COMMON_PWYW = ("Why pay what you want?", "Pay what feels fair to you, from a small minimum. Every payment goes into new AEQUUS devices, updates and the plugins we are working on.")
-COMMON_UPD = ("Will I get updates?", "Yes. Updates go to the same download in your Polar account; you get an email when a new version is out. Use the link from your order email to download again at any time.")
+COMMON_PWYW = ("Why pay what you want?", "Pay what feels fair to you, from $3. Every payment goes into new AEQUUS devices, updates and the plugins we are working on.")
+COMMON_UPD = ("Will I get updates?", "Yes, for free. When a new version is out, a small UPDATE badge appears at the bottom of the device (it only reads our version list, nothing about you is sent). Download it with the link from your order email.")
+COMMON_UPD_Q = ("Will I get updates?", "Yes, for free. New versions go to the same download link from your order email. Follow @aequuscrew to hear about them first.")
 COMMON_MAIL = ("Something is not working. Who do I write to?", "Email aequuscollective@gmail.com with your Live version, your system and what happened. A short screen video helps a lot. We answer every message.")
 COMMON_STD = ("Does it work in Live Standard or Intro?", "It needs Max for Live. Live Suite has it built in; Live Standard needs the Max for Live add-on. Live Intro and Lite can't run Max for Live devices.")
 COMMON_LANG = ("Why are there English and Russian versions?", "The device is the same; only the interface text and hints are translated. Install the one you like, or both.")
@@ -17,7 +18,7 @@ FAQ = {
   ("Can I use it on drums from a pad controller?", "Yes, that is what Drums mode is made for. It snaps tight and keeps flams and ghost notes that are clearly on purpose."),
   ("Does it change velocity?", "No. Only timing. Your dynamics stay as you played them."),
   ("Does it work on Mac?", "It is built for Live 12 on both systems. It was made and tested on Windows; macOS has been tested less, so tell us if anything looks wrong."),
-  COMMON_STD, COMMON_INSTALL, COMMON_UPD, COMMON_USE, COMMON_MAIL],
+  COMMON_STD, COMMON_INSTALL, COMMON_UPD_Q, COMMON_USE, COMMON_MAIL],
  "quantize": [
   ("I can't see it in the Transform panel.", "It must be in User Library / MIDI Tools / Max Transformations, not in Presets. Restart Live after copying."),
   ("Does it work in Live 11?", "No. MIDI Tools exist only in Live 12."),
@@ -26,10 +27,11 @@ FAQ = {
   ("What do the length modes do?", "Keep leaves lengths alone, Snap ends moves note ends to the grid, Legato stretches each note to the next one, Mono does the same but never lets notes overlap. Mono is great for basslines."),
   ("Do I need Quantize Live too?", "No, they work on their own. Quantize Live fixes timing while you play, Quantize cleans up clips you already recorded. Together they cover the whole session."),
   ("Does it work on Mac?", "It is built for Live 12 on both systems. It was made and tested on Windows; macOS has been tested less, so tell us if anything looks wrong."),
-  COMMON_STD, COMMON_INSTALL, COMMON_UPD, COMMON_USE, COMMON_MAIL],
+  COMMON_STD, COMMON_INSTALL, COMMON_UPD_Q, COMMON_USE, COMMON_MAIL],
  "chords": [
   ("The chords are not in my key.", "Set the Scale in Live and keep LOCK on."),
-  ("How do I record the full chords?", "Live records the keys you press, before MIDI effects. Record on a second MIDI track with MIDI From set to the Chords track and Post FX."),
+  ("How do I get the chords into a clip?", "Start the song, play your chords, then press PRINT. A MIDI clip with the full chords appears on the same track in the Arrangement, in the same bars. THRU then turns on, so the clip plays as written and AEQUUS Bass still follows it."),
+  ("What does THRU do?", "With THRU on, Chords lets notes pass exactly as they are, so a printed clip is not turned into chords a second time. It still tells AEQUUS Bass which chord is playing. Turn THRU off to play live again."),
   ("Which scales does it support?", "Every scale in Live's Scale menu. Chords reads the scale from Live, so changing it in Live changes the chords at once."),
   ("What do the moods change?", "Which chord colours are used, how the chord is voiced and which next chords are suggested. Dark leans on minor and tense colours, Dreamy on open 9ths and sus, Club on short punchy shapes."),
   ("What are the blue numbers on the keyboard?", "Good next chords from where you are now. 1 is the strongest move. Turn FRESH up for more surprising suggestions."),

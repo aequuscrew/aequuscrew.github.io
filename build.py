@@ -79,7 +79,7 @@ PRODUCTS = [
       tagline="One key, a whole chord in your scale.",
       desc="Play one key at a time and AEQUUS Chords builds a full chord that fits your song's scale, picked by mood, then shows you where to go next right on the keyboard.",
       short="One key plays a whole chord in your scale, picked by mood.",
-      facts=[("TYPE", "MIDI effect"), ("PRICE", "Pay what you want"), ("LIVE", "12.2 or newer"), ("LANGUAGES", "English, Russian")],
+      facts=[("TYPE", "MIDI effect"), ("PRICE", "Pay what you want, from $3"), ("LIVE", "12.2 or newer"), ("LANGUAGES", "English, Russian")],
       features=[
         ("chords-ui.jpg", "Moods instead of genres", "Chords with next-chord hints on the keyboard",
          "Choose a mood: Dark, Melancholic, Dreamy, Euphoric, Club or Hypnotic. The mood shapes the chord colours, the voicing and the suggestions.",
@@ -93,13 +93,15 @@ PRODUCTS = [
         ("chords-notes.jpg", "Notes mode for melodies", "NOTES mode: one note at a time over the chord track",
          "Switch to NOTES and play a melody one note at a time, with hints that fit the chord another AEQUUS Chords is playing.",
          ["HOLD keeps a chord ringing for pads", "TIE does not retrigger shared notes", "STRUM and BASS for extra movement"]),
+        ("chords-ui.jpg", "PRINT what you played", "PRINT and THRU in the bottom bar",
+         "Play your chords while the song runs, stop and press PRINT. The full chords land in a MIDI clip on the same track, in the same bars, exactly as you played them, strum and all. No second track, no routing.", ["THRU turns on by itself so the clip plays as written", "AEQUUS Bass keeps following the printed chords"]),
         ("bass-gen.jpg", "Works with AEQUUS Bass", "AEQUUS Bass follows the chords automatically",
          "Every chord you play is sent to AEQUUS Bass on any other track, with no routing. The bass follows your harmony by itself.", []),
       ],
       steps=[("Set your scale", "Choose the song's scale in Live with the Scale button."),
              ("Put Chords before a synth", "Drop AEQUUS Chords on a MIDI track with a pad or keys sound."),
              ("Pick a mood", "Drag the logo to the feeling you want."),
-             ("Play one key", "Follow the blue numbers to the next chord.")],
+             ("Play and PRINT", "Follow the blue numbers to the next chord, then press PRINT to turn it into a clip.")],
       faq=[("The chords are not in my key.", "Set the Scale in Live and keep LOCK on."),
            ("How do I record the full chords?", "Live records the keys you press, before MIDI effects. Record on a second MIDI track with MIDI From set to the Chords track and Post FX."),
            ("Why pay what you want?", "Pay what feels fair to you, from a small minimum. It keeps new AEQUUS devices coming.")],
@@ -109,7 +111,7 @@ PRODUCTS = [
       tagline="A bassline that follows your chords.",
       desc="AEQUUS Bass listens to the chords from AEQUUS Chords on any other track, or to your song's scale, and always lands on the right notes. Play it, let it groove by itself, roll a new 4-bar phrase, then print it to a clip.",
       short="Play, generate and print basslines that follow your chords.",
-      facts=[("TYPE", "MIDI effect"), ("PRICE", "Pay what you want"), ("LIVE", "12.2 or newer"), ("LANGUAGES", "English, Russian")],
+      facts=[("TYPE", "MIDI effect"), ("PRICE", "Pay what you want, from $3"), ("LIVE", "12.2 or newer"), ("LANGUAGES", "English, Russian")],
       features=[
         ("bass-play.jpg", "PLAY: you play the rhythm", "PLAY mode: white keys are roles of the current chord",
          "The white keys C to B play roles of the current chord: root, octave, fifth, third, seventh, low root and approach. You play the rhythm, the device picks the right notes, even when the chord changes.", []),
@@ -161,7 +163,7 @@ def logo(cls=""):
     return f'<span class="alogo {cls}" aria-hidden="true">{out}</span>'
 
 def tag(p):
-    return {"free": '<span class="tag free">FREE</span>', "pwyw": '<span class="tag pwyw">PAY WHAT YOU WANT</span>',
+    return {"free": '<span class="tag free">FREE</span>', "pwyw": '<span class="tag pwyw">PAY WHAT YOU WANT</span>' + ('' if LINKS.get(p["slug"]) else ' <span class="tag soon">DEC 27</span>'),
             "dev": '<span class="tag dev">IN DEVELOPMENT</span>'}[p["price"]]
 
 def buy(p, big=True):
@@ -169,7 +171,7 @@ def buy(p, big=True):
     if p["price"] == "dev":
         return '<span class="btn off">Coming later</span>'
     if not url:
-        return '<span class="btn off">Available soon</span>'
+        return '<span class="btn off">Available December 27 · from $3</span>' if p["price"] == "pwyw" else '<span class="btn off">Available soon</span>'
     label = "Download free" if p["price"] == "free" else "Get it, pay what you want"
     return f'<a class="btn o" href="{e(url)}">{label}</a>'
 
@@ -186,7 +188,7 @@ def head(title, desc, image="og.jpg"):
 <meta property="og:image" content="{SITE}/{image}">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2302070A'/%3E%3Crect x='3' y='3' width='26' height='26' fill='none' stroke='%23F2EFEA' stroke-width='2'/%3E%3Crect x='8' y='14' width='16' height='4' fill='%23FC734D'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="style.css?v=6">
+<link rel="stylesheet" href="style.css?v=8">
 </head>
 <body>
 """
@@ -209,13 +211,13 @@ FOOT = f"""<footer id="contact"><div class="wrap">
  </div>
  <p class="small">© 2026 AEQUUS Devices, Baku · Ableton and Max for Live are trademarks of their owners.</p>
 </div></footer>
-<script src="site.js?v=6" defer></script>
+<script src="site.js?v=8" defer></script>
 </body>
 </html>
 """
 
 def card(p):
-    return f"""<a class="card" href="{p['slug']}.html"><img src="{p['card']}" width="864" height="1080" alt="AEQUUS {e(p['name'])}" loading="lazy"><div>{tag(p)}<h3>{e(p['name'])}</h3><p>{e(p['short'])}</p><span class="more">See details →</span></div></a>"""
+    return f"""<a class="card" href="{p['slug']}.html"><img src="{p['card']}" width="864" height="1080" alt="AEQUUS {e(p['name'])}" loading="lazy"><div><span class="tags">{tag(p)}</span><h3>{e(p['name'])}</h3><p>{e(p['short'])}</p><span class="more">See details →</span></div></a>"""
 
 def product_page(p):
     s = p["slug"]
@@ -223,12 +225,12 @@ def product_page(p):
     m4l = M4L.get(s)
     sec_btn = f'<a class="btn g" href="{e(m4l)}">View on maxforlive.com</a>' if m4l else '<a class="btn g" href="#features">See features</a>'
     price_line = {"free": "Free download · Requires Ableton Live 12.2+ with Max for Live",
-                  "pwyw": "Pay what you want · Requires Ableton Live 12.2+ with Max for Live",
+                  "pwyw": "Pay what you want, from $3 · Requires Ableton Live 12.2+ with Max for Live",
                   "dev": "In development · Follow @aequuscrew for the release"}[p["price"]]
     out += f"""<section class="phero"><div class="wrap">
  <div>
   <p class="crumb"><a href="index.html#devices">Devices</a> / {e(p['name'])}</p>
-  {tag(p)}
+  <span class="tags">{tag(p)}</span>
   <h1>{p['word']}</h1>
   <p class="tagline">{e(p['tagline'])}</p>
   <p class="desc">{e(p['desc'])}</p>
