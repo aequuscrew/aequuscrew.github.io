@@ -1,0 +1,9 @@
+AEQUUS Devices site — how to update
+
+All files go to the ROOT of the repo aequuscrew/aequuscrew.github.io (no folders).
+Upload: Add file -> Upload files -> drag ALL files -> Commit changes.
+GitHub replaces files with the same name. If your browser renamed a file to "name (1).jpg", rename it back before uploading.
+
+When Chords / Bass go live on Polar: send the checkout links to Claude,
+or open build.py, paste them into LINKS = {...}, run: python3 build.py
+Videos: paste the YouTube video id into VIDEOS = {...} and rebuild; a video block appears on that page.
