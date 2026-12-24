@@ -148,7 +148,7 @@ PRODUCTS = [
       ],
       steps=[], faq=[], related=["chords", "bass"]),
 ]
-from content_extra import FAQ, FLOW
+from content_extra import FAQ, FLOW, CHANGELOG, REVIEWS, NEWSLETTER_ACTION
 for _p in PRODUCTS:
     if _p["slug"] in FAQ: _p["faq"] = FAQ[_p["slug"]]
 PRODUCTS[[q["slug"] for q in PRODUCTS].index("flow")] = FLOW
@@ -188,7 +188,7 @@ def head(title, desc, image="og.jpg"):
 <meta property="og:image" content="{SITE}/{image}">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2302070A'/%3E%3Crect x='3' y='3' width='26' height='26' fill='none' stroke='%23F2EFEA' stroke-width='2'/%3E%3Crect x='8' y='14' width='16' height='4' fill='%23FC734D'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="style.css?v=8">
+<link rel="stylesheet" href="style.css?v=9">
 </head>
 <body>
 """
@@ -199,9 +199,33 @@ def header(active=""):
         return f'<a href="{href}"{cur}>{label}</a>'
     return f"""<header><div class="wrap">
  <a class="brand" href="index.html">{logo("sm")}AEQUUS DEVICES</a>
- <nav>{a("index.html#devices", "Devices", "devices")}{a("index.html#about", "About", "about")}{a("#contact", "Contact", "contact")}<a class="cta-nav" href="quantize-live.html">Get Quantize free</a></nav>
+ <nav>{a("index.html#devices", "Devices", "devices")}{a("whats-new.html", "What's new", "new")}{a("index.html#about", "About", "about")}{a("#contact", "Contact", "contact")}<a class="cta-nav" href="quantize-live.html">Get Quantize free</a></nav>
 </div></header>
 """
+
+def news_block():
+    if NEWSLETTER_ACTION:
+        form = f'''<form class="nl" action="{e(NEWSLETTER_ACTION)}" method="post" target="_blank">
+  <label for="nl-email" class="sr">Email</label>
+  <input id="nl-email" type="email" name="email" required placeholder="your@email.com" autocomplete="email">
+  <input type="hidden" name="embed" value="1">
+  <button class="btn o" type="submit">Subscribe</button>
+ </form>
+ <p class="small">One email when a new device or update is out. No spam, unsubscribe in one click.</p>'''
+    else:
+        form = '<div class="btns"><a class="btn o" href="https://www.instagram.com/aequuscrew">Follow @aequuscrew</a></div><p class="small">Email updates are coming soon.</p>'
+    return f'''<section class="sec news"><div class="wrap two">
+ <div><h2>Get new devices first</h2><p class="lead">New AEQUUS devices, updates and free tools, straight to your inbox.</p>{form}</div>
+ <div><h2>Made something with AEQUUS?</h2><p class="lead">Tell us what works, what doesn't, and send your tracks. The best ones land on this site.</p>
+  <div class="btns"><a class="btn g" href="mailto:{MAIL}?subject=AEQUUS%20feedback">Send feedback</a></div></div>
+</div></section>
+'''
+
+def reviews_block(slug=None):
+    rs = [r for r in REVIEWS if not slug or r[3] in ("", slug)]
+    if not rs: return ""
+    cards = "".join(f'<figure class="rev"><blockquote>“{e(q)}”</blockquote><figcaption>{e(n)} · <span>{e(w)}</span></figcaption></figure>' for q, n, w, _ in rs[:6])
+    return f'<section class="sec"><div class="wrap"><h2>What producers say</h2><div class="grid revs">{cards}</div></div></section>\n'
 
 FOOT = f"""<footer id="contact"><div class="wrap">
  <div>
@@ -212,6 +236,7 @@ FOOT = f"""<footer id="contact"><div class="wrap">
  <p class="small">© 2026 AEQUUS Devices, Baku · Ableton and Max for Live are trademarks of their owners.</p>
 </div></footer>
 <script src="site.js?v=8" defer></script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{{"token": "cf95810eccca4ab9b03cb30883a72938"}}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
 """
@@ -273,7 +298,7 @@ def product_page(p):
     out += "".join(card(BY[r]) for r in p["related"]) + "</div></div></section>\n"
     out += f"""<section class="cta"><div class="wrap"><h2>AEQUUS {e(p['name'])}</h2><p>{e(p['tagline'])}</p><div class="btns">{buy(p)}</div></div></section>
 """
-    return out + FOOT
+    return out + reviews_block(s) + news_block() + FOOT
 
 def index_page():
     out = head("AEQUUS Devices — music software for producers",
@@ -315,10 +340,22 @@ def index_page():
  {logo("big")}
 </div></section>
 """
-    return out + FOOT
+    return out + reviews_block() + news_block() + FOOT
+
+def whatsnew_page():
+    out = head("What's new — AEQUUS Devices", "Every AEQUUS release and update, newest first.") + header("new")
+    out += '<section class="phero"><div class="wrap" style="display:block"><p class="crumb"><a href="index.html">AEQUUS Devices</a> / What\'s new</p><h1>WHAT\'S <em>NEW</em></h1><p class="tagline">Every release and update, newest first.</p><p class="desc">When a device shows an UPDATE badge, the details are here. Download the new version free with the link from your order email.</p></div></section>\n<section class="sec"><div class="wrap"><ol class="log">'
+    for d, slug, name, ver, sub, items in CHANGELOG:
+        import datetime
+        dd = datetime.date.fromisoformat(d).strftime('%B %-d, %Y')
+        soon = ' <span class="tag soon">COMING</span>' if d > datetime.date.today().isoformat() else ''
+        out += f'<li><div class="logd">{dd}</div><div><h3><a href="{slug}.html">{e(name)}</a> <span class="ver">v{e(ver)}</span>{soon}</h3><p>{e(sub)}</p><ul>' + ''.join(f'<li>{e(x)}</li>' for x in items) + '</ul></div></li>'
+    out += '</ol></div></section>\n'
+    return out + news_block() + FOOT
 
 if __name__ == "__main__":
     open("index.html", "w").write(index_page())
     for p in PRODUCTS:
         open(f"{p['slug']}.html", "w").write(product_page(p))
-    print("built:", "index.html", *[p["slug"] + ".html" for p in PRODUCTS])
+    open("whats-new.html", "w").write(whatsnew_page())
+    print("built:", "whats-new.html", "index.html", *[p["slug"] + ".html" for p in PRODUCTS])

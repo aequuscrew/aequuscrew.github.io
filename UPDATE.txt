@@ -13,3 +13,9 @@ Releasing a new device version (checklist):
 2. Change the number in versions.json (e.g. "chords": "1.1") and upload it to the repo.
    Devices show an UPDATE badge when this number is newer than their own.
 3. Update the version on maxforlive.com and post about it.
+
+What's new page: add a line at the top of CHANGELOG in content_extra.py with every release, then rebuild (python3 build.py).
+Reviews: add real quotes (with the person's permission) to REVIEWS in content_extra.py. The section appears by itself once there is one.
+Newsletter: create a free Buttondown account, then put
+  NEWSLETTER_ACTION = "https://buttondown.com/api/emails/embed-subscribe/<your username>"
+in content_extra.py and rebuild. Until then the block shows "Follow @aequuscrew".

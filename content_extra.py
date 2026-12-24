@@ -121,3 +121,33 @@ FLOW = dict(slug="flow", name="FLOW", word="FLOW", kind="Instrument", price="dev
        ("Will there be a VST version?", "AEQUUS Devices is planning plugins and more formats. Max for Live comes first."),
        COMMON_MAIL],
   related=["chords", "bass"])
+
+# ---------- What's new: newest first. Add a line here with every release ----------
+CHANGELOG = [
+ ("2026-12-27", "chords", "AEQUUS Chords", "1.0", "First release.", [
+   "One key plays a whole chord in your scale, picked by mood: Dark, Melancholic, Dreamy, Euphoric, Club, Hypnotic",
+   "Next-chord hints right on the keyboard, NOTES mode for melodies",
+   "PRINT: what you played becomes a MIDI clip in the Arrangement; THRU plays printed clips as written",
+   "Sends every chord to AEQUUS Bass, no routing",
+   "Shows an UPDATE badge when a new version is out"]),
+ ("2026-12-27", "bass", "AEQUUS Bass", "1.1", "First release.", [
+   "PLAY: white keys are roles of the current chord, AUTO: the bass grooves by itself",
+   "GEN: a new 4-bar phrase with every ROLL, grooves Offbeat, Rolling, Synco, Long, Octave, Walk, forms AAAB, AABA, ABAB, AABC",
+   "ROLL B writes a new answer and keeps the main line",
+   "PRINT to a clip, follows AEQUUS Chords or your song's scale",
+   "Shows an UPDATE badge when a new version is out"]),
+ ("2026-12-22", "quantize-live", "AEQUUS Quantize Live", "1.0", "First release, free.", [
+   "Real-time quantize with no added latency: early notes wait for the grid, late notes play at once",
+   "Five modes: Drums, Pads, Chords, Bass, Melody"]),
+ ("2026-12-22", "quantize", "AEQUUS Quantize", "1.0", "First release, free.", [
+   "MIDI Tool for the clip's Transform panel: STRENGTH, CATCH, SWING, CHORD",
+   "Length modes Keep, Snap ends, Legato, Mono"]),
+]
+
+# ---------- Reviews: ONLY real words from real people, with their permission ----------
+# Each: ("quote", "name or @handle", "where it was said, e.g. Instagram / Reddit / email", "device slug or ''")
+REVIEWS = []
+
+# ---------- Newsletter form. Fill in after creating the account (see UPDATE.txt) ----------
+# Buttondown: action = "https://buttondown.com/api/emails/embed-subscribe/<your username>"
+NEWSLETTER_ACTION = "https://buttondown.com/api/emails/embed-subscribe/aequusdevices"
